@@ -151,7 +151,7 @@ img { max-width: 100%; display: block; }
 .eyebrow { position: relative; }
 
 /* ===== Service cards ===== */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
   padding: 34px 30px; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
