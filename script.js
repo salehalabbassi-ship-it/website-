@@ -31,6 +31,10 @@
       var val = el.getAttribute("data-" + lang + "-ph");
       if (val !== null) el.setAttribute("placeholder", val);
     });
+    document.querySelectorAll("[data-en-alt]").forEach(function (el) {
+      var val = el.getAttribute("data-" + lang + "-alt");
+      if (val !== null) el.setAttribute("alt", val);
+    });
     if (heroTitle) heroTitle.innerHTML = HTML.heroTitle[lang];
     if (langToggle) {
       langToggle.textContent = isAr ? "English" : "العربية";
@@ -204,6 +208,69 @@
         var f = input.closest(".field");
         if (f) f.classList.remove("invalid");
       });
+    });
+  }
+
+  /* ---------- Project gallery lightbox ---------- */
+  var shots = Array.prototype.slice.call(document.querySelectorAll(".shot"));
+  var lb = document.getElementById("lightbox");
+  if (shots.length && lb) {
+    var lbImg = document.getElementById("lbImg");
+    var lbCap = document.getElementById("lbCap");
+    var lbCount = document.getElementById("lbCount");
+    var lbButtons = [document.getElementById("lbClose"), document.getElementById("lbPrev"), document.getElementById("lbNext")];
+    var LB_LABEL = {
+      en: ["Close", "Previous image", "Next image", "Project image viewer"],
+      ar: ["إغلاق", "الصورة السابقة", "الصورة التالية", "عارض صور المشروع"]
+    };
+    var current = 0, opener = null;
+    var pad = function (n) { return n < 10 ? "0" + n : String(n); };
+
+    var show = function (i) {
+      current = (i + shots.length) % shots.length;
+      var shot = shots[current];
+      var thumb = shot.querySelector("img");
+      var cap = shot.querySelector(".shot-cap");
+      lbImg.src = shot.getAttribute("data-full");
+      lbImg.alt = thumb ? thumb.alt : "";
+      lbCap.textContent = cap ? cap.textContent : "";
+      lbCount.textContent = pad(current + 1) + " / " + pad(shots.length);
+    };
+    var openLb = function (i) {
+      var labels = LB_LABEL[root.lang === "ar" ? "ar" : "en"];
+      lbButtons.forEach(function (b, n) { b.setAttribute("aria-label", labels[n]); });
+      lb.setAttribute("aria-label", labels[3]);
+      opener = shots[i];
+      show(i);
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+      lbButtons[0].focus();
+    };
+    var closeLb = function () {
+      lb.hidden = true;
+      lbImg.removeAttribute("src");
+      document.body.style.overflow = "";
+      if (opener) opener.focus();
+    };
+
+    shots.forEach(function (shot, i) { shot.addEventListener("click", function () { openLb(i); }); });
+    lbButtons[0].addEventListener("click", closeLb);
+    lbButtons[1].addEventListener("click", function () { show(current - 1); });
+    lbButtons[2].addEventListener("click", function () { show(current + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      var rtl = root.dir === "rtl";
+      if (e.key === "Escape") closeLb();
+      else if (e.key === "ArrowRight") show(current + (rtl ? -1 : 1));
+      else if (e.key === "ArrowLeft") show(current + (rtl ? 1 : -1));
+      else if (e.key === "Tab") {
+        // Keep focus inside the viewer
+        var idx = lbButtons.indexOf(document.activeElement);
+        var next = e.shiftKey ? (idx <= 0 ? lbButtons.length - 1 : idx - 1) : (idx + 1) % lbButtons.length;
+        e.preventDefault();
+        lbButtons[next].focus();
+      }
     });
   }
 

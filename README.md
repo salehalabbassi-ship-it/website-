@@ -26,8 +26,10 @@ step, no dependencies.
 ## Sections
 
 - **Hero** — positioning, tagline, and a charcoal stat band
-- **Services** — Design · Engineering · Project & Support Services
-- **Sectors** — the eight sectors NEXA serves
+- **Services** — Design · Engineering · Project & Support · Permits & Inspection
+- **Sectors** — the six sectors in the official NEXA profile
+- **Projects** — featured project with a render gallery and lightbox
+  (images in `assets/projects/<project>/`, a full size and a `-thumb` each)
 - **Why NEXA** — detail-oriented, flexible pricing, professional, reliable
 - **About** — studio intro with Vision & Mission panels and core values
 - **Contact** — validated form + studio contact details
