@@ -20,6 +20,8 @@ step, no dependencies.
 |------|---------|
 | `index.html` | Page markup and content |
 | `styles.css` | Styling, layout, and responsive rules |
+| `tokens.css` | Brand colours, fonts, spacing and type scale |
+| `base.css`   | Shared base rules (reset, container, focus, reduced motion) |
 | `script.js`  | Nav, scroll reveals, stat counters, contact form |
 | `assets/`    | Logo and favicon images |
 

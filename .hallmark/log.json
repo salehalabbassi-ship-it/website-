@@ -1,0 +1,33 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Catalogue",
+  "theme": "brand",
+  "axes": "light/grotesk-sans/warm",
+  "hero": "Ledge",
+  "nav": "edge-aligned",
+  "footer": "mast",
+  "imagery": "the studio own renders, 9",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "f69ce7",
+  "sections": [
+   "Ledge hero",
+   "Showcase",
+   "Rows",
+   "Grid",
+   "Rows",
+   "Figures",
+   "Form"
+  ],
+  "signature": "the Jeddah villa, opened room by room",
+  "waived": [
+   "83",
+   "39b"
+  ],
+  "prompt": "a design and engineering studio in Jeddah that clients hire",
+  "date": "2026-12-10"
+ }
+]
