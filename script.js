@@ -40,6 +40,7 @@
       langToggle.textContent = isAr ? "English" : "العربية";
       langToggle.setAttribute("aria-label", isAr ? "Switch to English" : "التبديل إلى العربية");
     }
+    paintFrameRead();
     try { localStorage.setItem("nexa-lang", lang); } catch (e) {}
   }
 
@@ -273,6 +274,62 @@
       }
     });
   }
+
+  /* ---------- The mark going up as a frame (hairline figure in About) ---------- */
+  var FRAME_WORDS = {
+    en: { rest: "Move up the frame to build it", scroll: "Builds as you scroll", plan: "Plan", frame: "Frame", tie: "Tie beam", cap: "Cap" },
+    ar: { rest: "حرّك المؤشر صعوداً لبناء الهيكل", scroll: "يُبنى مع التمرير", plan: "المخطط", frame: "الهيكل", tie: "العارضة", cap: "التاج" }
+  };
+  var frameStage = document.getElementById("aframe");
+  var frameRead = document.getElementById("aframeRead");
+  var frameKey = "";
+  var noHover = !!(window.matchMedia && window.matchMedia("(hover: none)").matches);
+
+  /* The figure names its stage in one word; the page says it in the reader's language. */
+  function paintFrameRead() {
+    if (!frameRead || !frameKey) return;
+    var words = FRAME_WORDS[root.lang === "ar" ? "ar" : "en"];
+    frameRead.textContent = frameKey === "rest" ? (noHover ? words.scroll : words.rest) : (words[frameKey] || "");
+  }
+
+  /* Without a pointer to hover with, the page's own scroll walks the build: plan as the figure enters, cap as it nears the top. */
+  function driveFrameByScroll() {
+    var LOW = 255, HIGH = 80, seen = false, queued = false, held = false;
+    var send = function (type, rect, y) {
+      frameStage.dispatchEvent(new PointerEvent(type, {
+        pointerType: "mouse", pointerId: 1, bubbles: true,
+        clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height * (y / 320)
+      }));
+    };
+    var step = function () {
+      queued = false;
+      var rect = frameStage.getBoundingClientRect(), vh = window.innerHeight;
+      var t = (vh * 0.95 - rect.top) / (vh * 0.6);
+      if (t >= 1 || !seen) { if (held) { held = false; send("pointerleave", rect, HIGH); } return; }
+      held = true;
+      send("pointermove", rect, LOW - Math.max(0, t) * (LOW - HIGH));
+    };
+    var queue = function () { if (!queued) { queued = true; window.requestAnimationFrame(step); } };
+    new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; queue(); }).observe(frameStage);
+    window.addEventListener("scroll", function () { if (seen || held) queue(); }, { passive: true });
+  }
+
+  /* The figure file calls this once it has loaded; until then the still mark stands in the stage. */
+  window.hairline = function (figure) {
+    var HL = window.HL;
+    if (!frameStage || !HL || frameStage.hasAttribute("data-hairline")) return;
+    HL.inject(document);
+    frameStage.replaceChildren();
+    frameStage.setAttribute("data-hairline", figure.name);
+    var svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, frameStage);
+    var read = {
+      get textContent() { return frameKey; },
+      set textContent(value) { frameKey = value == null ? "rest" : String(value); paintFrameRead(); }
+    };
+    figure.mount({ stage: frameStage, svg: svg, read: read }, figure.range[1]);
+    if (!frameKey) read.textContent = "rest";
+    if (noHover && "IntersectionObserver" in window && !HL.reducedMotion()) driveFrameByScroll();
+  };
 
   /* ---------- Footer year ---------- */
   var year = document.getElementById("year");
