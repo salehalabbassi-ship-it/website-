@@ -5,8 +5,8 @@
   /* ---------- Bilingual (EN / AR) ---------- */
   var HTML = {
     heroTitle: {
-      en: 'From concept to<br />construction, built right.',
-      ar: 'من الفكرة إلى التنفيذ،<br />نبنيها بإتقان.'
+      en: 'From concept to<br />construction, built right',
+      ar: 'من الفكرة إلى التنفيذ،<br />نبنيها بإتقان'
     }
   };
   var TITLE = {
