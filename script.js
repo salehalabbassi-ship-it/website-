@@ -5,13 +5,13 @@
   /* ---------- Bilingual (EN / AR) ---------- */
   var HTML = {
     heroTitle: {
-      en: 'From concept to<br />construction, <span class="gold">built right</span>.',
-      ar: 'من الفكرة إلى التنفيذ،<br />نبنيها <span class="gold">بإتقان</span>.'
+      en: 'From concept to<br />construction, built right',
+      ar: 'من الفكرة إلى التنفيذ،<br />نبنيها بإتقان'
     }
   };
   var TITLE = {
-    en: "NEXA Engineering — Architecture · Engineering · Interior Design",
-    ar: "نكسا للهندسة — عمارة · هندسة · تصميم داخلي"
+    en: "NEXA Engineering: architecture, engineering and interior design",
+    ar: "نكسا للهندسة: عمارة وهندسة وتصميم داخلي"
   };
   var root = document.documentElement;
   var langToggle = document.getElementById("langToggle");
@@ -125,9 +125,9 @@
   var MSG = {
     invalid: { en: "Please fill in the required fields correctly.", ar: "يرجى تعبئة الحقول المطلوبة بشكل صحيح." },
     sending: { en: "Sending…", ar: "جارٍ الإرسال…" },
-    sent: { en: "Thanks{n}! Your message has been sent — we'll be in touch soon.", ar: "شكراً{n}! تم إرسال رسالتك — سنتواصل معك قريباً." },
-    tap: { en: "Almost done — tap here to send your message to " + EMAIL, ar: "خطوة أخيرة — اضغط هنا لإرسال رسالتك إلى " + EMAIL },
-    failed: { en: "Couldn't send automatically — tap here to email us instead", ar: "تعذّر الإرسال تلقائياً — اضغط هنا لمراسلتنا عبر البريد" }
+    sent: { en: "Thanks{n}! Your message has been sent. We’ll be in touch soon.", ar: "شكراً{n}! تم إرسال رسالتك، وسنتواصل معك قريباً." },
+    tap: { en: "Almost done: tap here to send your message to " + EMAIL, ar: "خطوة أخيرة: اضغط هنا لإرسال رسالتك إلى " + EMAIL },
+    failed: { en: "Couldn’t send automatically. Tap here to email us instead", ar: "تعذّر الإرسال تلقائياً. اضغط هنا لمراسلتنا عبر البريد" }
   };
   var t = function (key) { return MSG[key][root.lang === "ar" ? "ar" : "en"]; };
 
